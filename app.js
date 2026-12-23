@@ -17,6 +17,11 @@ const I18N = {
     navNote: '公式noteを読む',
     navArt: '絵を眺める',
     soyogiLink: '困ったときは → そよぎに話してみる 🌿',
+    editEmpty: '気分かメモの、どちらかを入れてください。',
+    nightPrevDayLabel: '🌙 夜中の記録は前の日に入れる',
+    nightPrevDayDesc: '0時から4時までの記録を、前の日のマスに入れて見られます。',
+    breatheAgain: 'もう一度する',
+    breatheFinishKind: 'ここで終えても、もう一度続けても大丈夫です。',
     mood1: '限界', mood2: 'つらい', mood3: 'しんどい', mood4: '普通', mood5: 'まあ良い',
     moodMemoOnly: 'メモのみ',
     breatheTitle: 'どんなふうに呼吸する？',
@@ -99,7 +104,12 @@ const I18N = {
     navBreathing: 'Breathe',
     navNote: 'Read our note (Japanese)',
     navArt: 'View art (Japanese)',
-    soyogiLink: '',
+    soyogiLink: 'When things are hard → Talk to Soyogi 🌿',
+    editEmpty: 'Please enter a mood or a note.',
+    nightPrevDayLabel: '🌙 Count late-night notes as the day before',
+    nightPrevDayDesc: 'Notes made between midnight and 4 a.m. appear on the previous day.',
+    breatheAgain: 'Once more',
+    breatheFinishKind: 'It\'s okay to stop here, or to go once more.',
     mood1: 'At limit', mood2: 'Hard', mood3: 'Tired', mood4: 'Okay', mood5: 'Good',
     moodMemoOnly: 'Memo only',
     breatheTitle: 'How would you like to breathe?',
@@ -187,7 +197,12 @@ const I18N = {
     navBreathing: 'تنفّس بعمق',
     navNote: 'اقرأ مدوّنتنا (باليابانية)',
     navArt: 'مشاهدة اللوحات (باليابانية)',
-    soyogiLink: '',
+    soyogiLink: 'عندما يصعب الأمر ← تحدّث إلى Soyogi 🌿',
+    editEmpty: 'يُرجى إدخال المزاج أو ملاحظة.',
+    nightPrevDayLabel: '🌙 تسجيلات منتصف الليل تُحسب لليوم السابق',
+    nightPrevDayDesc: 'التسجيلات بين الساعة 12 ليلًا و4 فجرًا تظهر في اليوم السابق.',
+    breatheAgain: 'مرة أخرى',
+    breatheFinishKind: 'لا بأس أن تتوقف هنا، أو أن تعيد مرة أخرى.',
     mood1: 'لم أعد أحتمل', mood2: 'صعب', mood3: 'متعب', mood4: 'عادي', mood5: 'لا بأس',
     moodMemoOnly: 'ملاحظة فقط',
     breatheTitle: 'كيف تحب أن تتنفّس؟',
@@ -269,7 +284,12 @@ const I18N = {
     navBreathing: 'গভীর শ্বাস নিন',
     navNote: 'আমাদের ব্লগ পড়ুন (জাপানি)',
     navArt: 'ছবি দেখুন (জাপানি)',
-    soyogiLink: '',
+    soyogiLink: 'কঠিন লাগলে → Soyogi-র সঙ্গে কথা বলুন 🌿',
+    editEmpty: 'মেজাজ বা কোনো কথা, যেকোনো একটি দিন।',
+    nightPrevDayLabel: '🌙 মাঝরাতের লেখা আগের দিনে ধরুন',
+    nightPrevDayDesc: 'রাত ১২টা থেকে ভোর ৪টার লেখা আগের দিনের ঘরে দেখাবে।',
+    breatheAgain: 'আরেকবার',
+    breatheFinishKind: 'এখানে থামলেও ঠিক আছে, আরেকবার করলেও ঠিক আছে।',
     mood1: 'আর পারছি না', mood2: 'কষ্ট হচ্ছে', mood3: 'ক্লান্ত', mood4: 'মোটামুটি', mood5: 'ভালো',
     moodMemoOnly: 'শুধু মেমো',
     breatheTitle: 'কীভাবে শ্বাস নিতে চান?',
@@ -351,7 +371,12 @@ const I18N = {
     navBreathing: 'Durchatmen',
     navNote: 'Unser Blog (Japanisch)',
     navArt: 'Bilder ansehen (Japanisch)',
-    soyogiLink: '',
+    soyogiLink: 'Wenn es schwer ist → Sprich mit Soyogi 🌿',
+    editEmpty: 'Wähle eine Stimmung oder schreib eine Notiz.',
+    nightPrevDayLabel: '🌙 Nächtliche Einträge zum Vortag zählen',
+    nightPrevDayDesc: 'Einträge zwischen 0 und 4 Uhr erscheinen am Vortag.',
+    breatheAgain: 'Noch einmal',
+    breatheFinishKind: 'Du kannst hier aufhören oder es noch einmal machen.',
     mood1: 'Am Limit', mood2: 'Schwer', mood3: 'Müde', mood4: 'Okay', mood5: 'Ganz gut',
     moodMemoOnly: 'Nur Notiz',
     breatheTitle: 'Wie möchtest du atmen?',
@@ -433,7 +458,12 @@ const I18N = {
     navBreathing: 'Respirar',
     navNote: 'Nuestro blog (en japonés)',
     navArt: 'Ver arte (en japonés)',
-    soyogiLink: '',
+    soyogiLink: 'Si lo estás pasando mal → Habla con Soyogi 🌿',
+    editEmpty: 'Elige un estado de ánimo o escribe una nota.',
+    nightPrevDayLabel: '🌙 Los registros de madrugada cuentan para el día anterior',
+    nightPrevDayDesc: 'Los registros entre las 0:00 y las 4:00 aparecen en el día anterior.',
+    breatheAgain: 'Una vez más',
+    breatheFinishKind: 'Puedes parar aquí o hacerlo una vez más.',
     mood1: 'Al límite', mood2: 'Mal', mood3: 'Cansado', mood4: 'Normal', mood5: 'Bastante bien',
     moodMemoOnly: 'Solo nota',
     breatheTitle: '¿Cómo quieres respirar?',
@@ -515,7 +545,12 @@ const I18N = {
     navBreathing: 'Respirer',
     navNote: 'Notre blog (en japonais)',
     navArt: 'Regarder des œuvres (en japonais)',
-    soyogiLink: '',
+    soyogiLink: 'Quand ça ne va pas → Parle avec Soyogi 🌿',
+    editEmpty: 'Choisis une humeur ou écris une note.',
+    nightPrevDayLabel: '🌙 Les notes de nuit comptent pour la veille',
+    nightPrevDayDesc: 'Les notes écrites entre minuit et 4 h apparaissent la veille.',
+    breatheAgain: 'Encore une fois',
+    breatheFinishKind: 'Tu peux t’arrêter ici ou recommencer une fois.',
     mood1: 'À bout', mood2: 'Difficile', mood3: 'Fatigué·e', mood4: 'Ça va', mood5: 'Plutôt bien',
     moodMemoOnly: 'Note seule',
     breatheTitle: 'Comment veux-tu respirer ?',
@@ -597,7 +632,12 @@ const I18N = {
     navBreathing: 'गहरी साँस लें',
     navNote: 'हमारा ब्लॉग पढ़ें (जापानी)',
     navArt: 'चित्र देखें (जापानी)',
-    soyogiLink: '',
+    soyogiLink: 'मुश्किल लगे तो → Soyogi से बात करें 🌿',
+    editEmpty: 'कृपया मूड या नोट, दोनों में से एक भरें।',
+    nightPrevDayLabel: '🌙 आधी रात के रिकॉर्ड पिछले दिन में गिनें',
+    nightPrevDayDesc: 'रात 12 से सुबह 4 बजे तक के रिकॉर्ड पिछले दिन में दिखेंगे।',
+    breatheAgain: 'एक बार और',
+    breatheFinishKind: 'यहीं रुक जाएँ या एक बार और करें, दोनों ठीक है।',
     mood1: 'अब और नहीं', mood2: 'मुश्किल', mood3: 'थकान', mood4: 'ठीक-ठाक', mood5: 'अच्छा',
     moodMemoOnly: 'सिर्फ़ नोट',
     breatheTitle: 'कैसे साँस लेना चाहेंगे?',
@@ -679,7 +719,12 @@ const I18N = {
     navBreathing: 'Tarik napas',
     navNote: 'Baca blog kami (bahasa Jepang)',
     navArt: 'Lihat karya seni (bahasa Jepang)',
-    soyogiLink: '',
+    soyogiLink: 'Saat terasa berat → Bicara dengan Soyogi 🌿',
+    editEmpty: 'Isi suasana hati atau catatan, salah satu.',
+    nightPrevDayLabel: '🌙 Catatan tengah malam masuk ke hari sebelumnya',
+    nightPrevDayDesc: 'Catatan antara pukul 00.00 dan 04.00 tampil di hari sebelumnya.',
+    breatheAgain: 'Sekali lagi',
+    breatheFinishKind: 'Boleh berhenti di sini, atau mengulang sekali lagi.',
     mood1: 'Tak sanggup lagi', mood2: 'Berat', mood3: 'Lelah', mood4: 'Biasa saja', mood5: 'Cukup baik',
     moodMemoOnly: 'Hanya catatan',
     breatheTitle: 'Mau bernapas seperti apa?',
@@ -761,7 +806,12 @@ const I18N = {
     navBreathing: 'Respira',
     navNote: 'Il nostro blog (in giapponese)',
     navArt: 'Guarda le opere (in giapponese)',
-    soyogiLink: '',
+    soyogiLink: 'Quando è dura → Parla con Soyogi 🌿',
+    editEmpty: 'Scegli un umore o scrivi una nota.',
+    nightPrevDayLabel: '🌙 Le annotazioni notturne contano per il giorno prima',
+    nightPrevDayDesc: 'Le annotazioni tra mezzanotte e le 4 compaiono nel giorno precedente.',
+    breatheAgain: 'Ancora una volta',
+    breatheFinishKind: 'Puoi fermarti qui oppure farlo ancora una volta.',
     mood1: 'Al limite', mood2: 'Pesante', mood3: 'Stanchezza', mood4: 'Normale', mood5: 'Abbastanza bene',
     moodMemoOnly: 'Solo nota',
     breatheTitle: 'Come vuoi respirare?',
@@ -843,7 +893,12 @@ const I18N = {
     navBreathing: '심호흡하기',
     navNote: '공식 노트 읽기 (일본어)',
     navArt: '그림 감상하기 (일본어)',
-    soyogiLink: '',
+    soyogiLink: '힘들 때는 → Soyogi에 이야기해 보기 🌿',
+    editEmpty: '기분이나 메모 중 하나를 입력해 주세요.',
+    nightPrevDayLabel: '🌙 한밤중 기록은 전날로 보기',
+    nightPrevDayDesc: '0시부터 4시까지의 기록이 전날 칸에 들어가요.',
+    breatheAgain: '한 번 더',
+    breatheFinishKind: '여기서 멈춰도, 한 번 더 해도 괜찮아요.',
     mood1: '한계', mood2: '힘듦', mood3: '지침', mood4: '보통', mood5: '꽤 좋음',
     moodMemoOnly: '메모만',
     breatheTitle: '어떻게 호흡해 볼까요?',
@@ -925,7 +980,12 @@ const I18N = {
     navBreathing: 'Respirar',
     navNote: 'Nosso blog (em japonês)',
     navArt: 'Ver arte (em japonês)',
-    soyogiLink: '',
+    soyogiLink: 'Quando estiver difícil → Fale com a Soyogi 🌿',
+    editEmpty: 'Escolha um humor ou escreva uma nota.',
+    nightPrevDayLabel: '🌙 Registros da madrugada contam para o dia anterior',
+    nightPrevDayDesc: 'Registros entre 0h e 4h aparecem no dia anterior.',
+    breatheAgain: 'Mais uma vez',
+    breatheFinishKind: 'Você pode parar aqui ou fazer mais uma vez.',
     mood1: 'No limite', mood2: 'Difícil', mood3: 'Cansaço', mood4: 'Normal', mood5: 'Bem',
     moodMemoOnly: 'Apenas nota',
     breatheTitle: 'Como você quer respirar?',
@@ -1007,7 +1067,12 @@ const I18N = {
     navBreathing: 'Подышать',
     navNote: 'Наш блог (на японском)',
     navArt: 'Посмотреть картины (на японском)',
-    soyogiLink: '',
+    soyogiLink: 'Когда тяжело → поговори с Soyogi 🌿',
+    editEmpty: 'Выбери настроение или напиши заметку.',
+    nightPrevDayLabel: '🌙 Ночные записи относить к предыдущему дню',
+    nightPrevDayDesc: 'Записи с 0:00 до 4:00 показываются в предыдущем дне.',
+    breatheAgain: 'Ещё раз',
+    breatheFinishKind: 'Можно остановиться здесь или повторить ещё раз.',
     mood1: 'На пределе', mood2: 'Тяжело', mood3: 'Усталость', mood4: 'Нормально', mood5: 'Неплохо',
     moodMemoOnly: 'Только заметка',
     breatheTitle: 'Как хочешь подышать?',
@@ -1089,7 +1154,12 @@ const I18N = {
     navBreathing: '深呼吸',
     navNote: '阅读官方note（日语）',
     navArt: '欣赏画作（日语）',
-    soyogiLink: '',
+    soyogiLink: '遇到难处时 → 和 Soyogi 聊聊 🌿',
+    editEmpty: '请填写心情或备注中的一项。',
+    nightPrevDayLabel: '🌙 深夜的记录算前一天',
+    nightPrevDayDesc: '凌晨0点到4点的记录会显示在前一天。',
+    breatheAgain: '再做一次',
+    breatheFinishKind: '就在这里结束也可以，再做一次也可以。',
     mood1: '到极限了', mood2: '很难受', mood3: '有点累', mood4: '一般', mood5: '还不错',
     moodMemoOnly: '仅备注',
     breatheTitle: '想怎么呼吸？',
@@ -1194,6 +1264,12 @@ function t(key) {
 // シェルター誘導=jaのみ・非ja=ホットライン/findahelpline（代表判断）。
 function isJa() { return lang === 'ja'; }
 
+// そよぎの相談ページ（いまの言語のページ・zh は zh-cn）。黒い岩の homepageUrl() と同じ。
+function homepageUrl() {
+  if (lang === 'ja') return 'https://soudansoyogi.com/';
+  return 'https://soudansoyogi.com/' + (lang === 'zh' ? 'zh-cn' : lang) + '/';
+}
+
 // 言語チップを I18N にある言語だけ動的生成（14言語対応・ネイティブ表記）。
 function buildLangChips() {
   const box = $('lang-toggle');
@@ -1259,10 +1335,23 @@ function updateRecordById(id, patch) {
   return true;
 }
 
+// 夜中（0〜4時）の記録を前の日として数える設定（Play版と同じ決まり・既定はオフ）
+const NIGHT_PREV_KEY = 'soyogi_night_prev';
+const NIGHT_CUTOFF_HOUR = 4; // 0時以上4時前を前の日にする
+let nightPrevDay = lsGet(NIGHT_PREV_KEY) === '1';
+
+// 記録の日時が属する「一日」のキー。画面に出す時刻は変えず、まとめる日だけを動かす
+function dayKeyOf(d) {
+  if (nightPrevDay && d.getHours() < NIGHT_CUTOFF_HOUR) {
+    return dateKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+  }
+  return dateKey(d);
+}
+
 // その日の記録を全件（新しい順）返す
 function recordsForDate(dateObj) {
   const k = dateKey(dateObj);
-  return allRecordsSorted().filter(r => dateKey(new Date(r.date)) === k);
+  return allRecordsSorted().filter(r => dayKeyOf(new Date(r.date)) === k);
 }
 
 function dateKey(d) {
@@ -1287,7 +1376,7 @@ function recentScores(n) {
 function noGreatMoodIn10Days() {
   const cutoff = Date.now() - 10 * 86400 * 1000;
   const recent = allRecordsSorted().filter(r => new Date(r.date).getTime() > cutoff);
-  const distinctDays = new Set(recent.map(r => dateKey(new Date(r.date))));
+  const distinctDays = new Set(recent.map(r => dayKeyOf(new Date(r.date))));
   if (distinctDays.size < 7) return false;
   return !recent.some(r => r.score === 5);
 }
@@ -1295,14 +1384,14 @@ function noGreatMoodIn10Days() {
 function hasNegativeTrend10Days(jaKeywords, enKeywords) {
   const cutoff = Date.now() - 10 * 86400 * 1000;
   const recent = allRecordsSorted().filter(r => new Date(r.date).getTime() > cutoff);
-  const distinctDays = new Set(recent.map(r => dateKey(new Date(r.date))));
+  const distinctDays = new Set(recent.map(r => dayKeyOf(new Date(r.date))));
   if (distinctDays.size < 5) return false;
   const negDays = new Set();
   for (const r of recent) {
     const memo = r.memo || '';
     // 日本語は部分一致、英語は単語境界マッチ
     if (jaKeywords.some(w => memo.includes(w)) || matchesEnglish(memo, enKeywords)) {
-      negDays.add(dateKey(new Date(r.date)));
+      negDays.add(dayKeyOf(new Date(r.date)));
     }
   }
   let threshold = Math.ceil(distinctDays.size / 2);
@@ -1361,14 +1450,13 @@ const KW_TIER3_EN = ['exhausted','lonely',"can't sleep",'empty','numb','overwhel
 // ・単語境界(\b)を見るので "tired" が "retired" に誤反応しない
 // ・カーリーアポストロフィ(’‘)を直線(')へ正規化して "can't" を拾う
 // ・語句内の空白は\s+扱いにして連続空白・改行にも耐える
-function matchesEnglish(text, keywords) {
+function countEnglish(text, w) {
   const normalized = String(text).replace(/[‘’]/g, "'");
-  for (const w of keywords) {
-    const pattern = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
-    const re = new RegExp('\\b' + pattern + '\\b', 'i');
-    if (re.test(normalized)) return true;
-  }
-  return false;
+  const pattern = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+  return (normalized.match(new RegExp('\\b' + pattern + '\\b', 'gi')) || []).length;
+}
+function matchesEnglish(text, keywords) {
+  return keywords.some(w => countEnglish(text, w) > 0);
 }
 
 // 日本語・英語以外の12言語の危機ことば（本体 lib/crisis_support.dart と同じ中身・2026-12-23 Web版にも）。
@@ -1515,14 +1603,11 @@ function applyI18n() {
   });
   // language chips
   $$('.lang-chip').forEach(c => c.classList.toggle('active', c.dataset.lang === lang));
-  // footer link（そよぎ相談リンクは日本語のみ表示）
-  const fl = $('soyogi-link');
-  if (isJa()) {
-    fl.style.display = '';
-    fl.textContent = t('soyogiLink');
-  } else {
-    fl.style.display = 'none';
-  }
+  // footer link（そよぎの相談ページ）
+  $('soyogi-link').textContent = t('soyogiLink');
+  // 夜中の記録の設定
+  $('nightprev-label').textContent = t('nightPrevDayLabel');
+  $('nightprev-desc').textContent = t('nightPrevDayDesc');
   // calendar weekdays
   const days = t('calWeekdays');
   $$('#cal-weekdays .cal-weekday').forEach((el, i) => el.textContent = days[i]);
@@ -1546,6 +1631,8 @@ function applyI18n() {
   $('breathing-finish-record').textContent = t('breatheFinishRecord');
   $('breathing-finish-shelter').textContent = t('breatheFinishShelter');
   $('breathing-finish-close').textContent = t('modalClose');
+  $('breathing-finish-kind').textContent = t('breatheFinishKind');
+  $('breathing-finish-again').textContent = t('breatheAgain');
   // 大きめ文字ラベル
   const bfl = $('bigfont-label');
   if (bfl) bfl.textContent = t('bigFontLabel');
@@ -1575,6 +1662,8 @@ function greetingText() {
 let currentView = 'home';
 function showView(name) {
   currentView = name;
+  // 呼吸の途中で戻ったときも、時計を止める
+  stopBreathing();
   $$('.view').forEach(v => v.classList.remove('active'));
   $('view-' + name).classList.add('active');
   // header buttons
@@ -1591,10 +1680,7 @@ function showView(name) {
     else if (name === 'breathing') $('app-title').textContent = t('breatheScreenTitle');
   }
   if (name === 'calendar') renderCalendar();
-  if (name === 'breathing') {
-    stopBreathing();
-    showBreathingStep('select');
-  }
+  if (name === 'breathing') showBreathingStep('select');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -1671,6 +1757,7 @@ async function handleSave() {
     return;
   }
   announce(t('recordedLabel'));
+  savedAt = now;
 
   // 完了画面表示
   $('record-mode').style.display = 'none';
@@ -1706,6 +1793,19 @@ async function handleSave() {
   else if (isTsurai) showTsuraiDialog();
   else if (isShinDoi) showShinDoiDialog();
   else if (mildTrigger) showMildDialog();
+}
+
+// 開いたまま日が変わって戻ったら、「きろくした」の画面は新しい日の記録の画面に戻す。
+// まだ保存していない書きかけは消さない。あいさつは戻るたびに今の時間の物にする。
+let savedAt = null; // 「きろくした」を出した時刻
+function onReturn() {
+  if (document.visibilityState === 'hidden') return;
+  if (savedAt && $('recorded-mode').style.display !== 'none' && dayKeyOf(savedAt) !== dayKeyOf(new Date())) {
+    savedAt = null;
+    resetRecord();
+    if (currentView === 'calendar') renderCalendar();
+  }
+  $('greeting').textContent = greetingText();
 }
 
 function resetRecord() {
@@ -1839,7 +1939,7 @@ function recordsByDateMap() {
   const records = allRecordsSorted();
   const map = {};
   for (const r of records) {
-    const k = dateKey(new Date(r.date));
+    const k = dayKeyOf(new Date(r.date));
     if (!map[k]) map[k] = r;
   }
   return map;
@@ -2035,6 +2135,7 @@ function openEditModal(id) {
   memo.value = rec.memo || '';
   memo.placeholder = t('memoPlaceholder');
   updateEditMoodUI();
+  hideEditEmpty();
   $('edit-save').textContent = t('editSave');
   $('edit-cancel').textContent = t('editCancel');
   $('edit-backdrop').classList.add('active');
@@ -2046,6 +2147,37 @@ function updateEditMoodUI() {
   });
 }
 
+function hideEditEmpty() { $('edit-error').textContent = ''; }
+
+// 記録を直したときに出す窓の段（0=出さない・1=限界・2=つらい・3=しんどい）。
+// 今回の直しで足した言葉（同じ言葉の書き足しも含む）か、限界に直した気分があるときだけ出す。
+// 出す窓は、同じ中身を新しく記録したときと同じ段。前から入っていて変えていない言葉だけでは出ない。
+function concernForEdit(oldMemo, newMemo, oldScore, newScore, code = lang) {
+  // 言葉ごとの出てくる回数
+  const counts = (memo) => {
+    const ja = memo.replace(KW_NOT_CRISIS, '');
+    const lower = memo.toLowerCase();
+    const part = (text, w) => text.split(w).length - 1;
+    const byLang = (KW_TIER1_BY_LANG[code] || []).map(w =>
+      KW_BOUNDARY_LANGS.includes(code) ? countEnglish(memo, w) : part(lower, w));
+    return [].concat(
+      KW_TIER1.map(w => part(ja, w)),
+      KW_TIER1_EN.map(w => countEnglish(memo, w)),
+      byLang,
+      KW_TIER2.map(w => part(memo, w)),
+      KW_TIER2_EN.map(w => countEnglish(memo, w)),
+      KW_TIER3.map(w => part(memo, w)),
+      KW_TIER3_EN.map(w => countEnglish(memo, w)));
+  };
+  const before = counts(oldMemo);
+  const added = counts(newMemo).some((n, i) => n > before[i]);
+  if (!added && !(newScore === 1 && oldScore !== 1)) return 0;
+  if (newScore === 1 || hasCrisisKeyword(newMemo, code)) return 1;
+  if (KW_TIER2.some(w => newMemo.includes(w)) || matchesEnglish(newMemo, KW_TIER2_EN)) return 2;
+  if (KW_TIER3.some(w => newMemo.includes(w)) || matchesEnglish(newMemo, KW_TIER3_EN)) return 3;
+  return 0;
+}
+
 function closeEditModal() {
   $('edit-backdrop').classList.remove('active');
   editingId = null;
@@ -2054,7 +2186,10 @@ function closeEditModal() {
 function saveEdit() {
   if (!editingId) return;
   const memo = $('edit-memo').value.trim();
-  if (editSelectedScore == null && memo.length === 0) { closeEditModal(); return; }
+  // 空の記録は保存しない（記録は変えずに、その場で知らせる）
+  if (editSelectedScore == null && memo.length === 0) { $('edit-error').textContent = t('editEmpty'); return; }
+  const before = loadRecords().find(r => r.id === editingId);
+  const tier = before ? concernForEdit(before.memo || '', memo, before.score, editSelectedScore) : 0;
   // 保存に失敗したら窓を閉じず、その場で知らせる（入力は残す）
   if (!updateRecordById(editingId, { score: editSelectedScore, memo: memo.length ? memo : null })) {
     showToast(t('saveFailed'));
@@ -2062,6 +2197,9 @@ function saveEdit() {
   }
   closeEditModal();
   renderCalendar();
+  if (tier === 1) showKigenDialog();
+  else if (tier === 2) showTsuraiDialog();
+  else if (tier === 3) showShinDoiDialog();
 }
 
 // ===== 深呼吸 =====
@@ -2300,12 +2438,12 @@ function bindEvents() {
   $('nav-breathing').addEventListener('click', () => showView('breathing'));
   $('nav-note').addEventListener('click', () => window.open('https://note.com/soudan_soyogi', '_blank', 'noopener'));
   $('nav-art').addEventListener('click', () => window.open('https://maimartprojectcatalog.com/', '_blank', 'noopener'));
-  $('soyogi-link').addEventListener('click', () => window.open('https://soudansoyogi.com/', '_blank', 'noopener'));
+  $('soyogi-link').addEventListener('click', () => window.open(homepageUrl(), '_blank', 'noopener'));
   // キーボード・スイッチ操作でも開けるように（Enter / Space）
   $('soyogi-link').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      window.open('https://soudansoyogi.com/', '_blank', 'noopener');
+      window.open(homepageUrl(), '_blank', 'noopener');
     }
   });
   // バックアップ・引き継ぎ
@@ -2327,6 +2465,8 @@ function bindEvents() {
     stopBreathing();
     showBreathingStep('select');
   });
+  // 同じ呼吸法・同じ時間をはじめからやり直す
+  $('breathing-finish-again').addEventListener('click', () => startBreathing(breathingDurationMin));
   $('breathing-finish-record').addEventListener('click', () => showView('home'));
   $('breathing-finish-shelter').addEventListener('click', () => window.open(isJa() ? 'https://soudansoyogi.com/iriguchi-q8x3n7f2.html' : 'https://findahelpline.com', '_blank', 'noopener'));
   $('breathing-finish-close').addEventListener('click', () => showBreathingStep('select'));
@@ -2340,6 +2480,16 @@ function bindEvents() {
     lsSet('soyogi_big_font', bigFont ? '1' : '0');
     applyBigFont();
   });
+  // 夜中の記録は前の日に入れる
+  $('nightprev-toggle').checked = nightPrevDay;
+  $('nightprev-toggle').addEventListener('change', (e) => {
+    nightPrevDay = e.target.checked;
+    lsSet(NIGHT_PREV_KEY, nightPrevDay ? '1' : '0');
+  });
+  // 表に戻ったとき
+  document.addEventListener('visibilitychange', onReturn);
+  window.addEventListener('pageshow', onReturn);
+  window.addEventListener('focus', onReturn);
   // ダークモード（端末にあわせる／ライト／ダーク）
   $$('.theme-seg-btn').forEach(el => el.addEventListener('click', () => {
     themePref = el.dataset.theme;
@@ -2356,7 +2506,9 @@ function bindEvents() {
   $$('#edit-mood-selector .mood-option').forEach(el => el.addEventListener('click', () => {
     editSelectedScore = Number(el.dataset.score);
     updateEditMoodUI();
+    hideEditEmpty();
   }));
+  $('edit-memo').addEventListener('input', hideEditEmpty);
   $('edit-save').addEventListener('click', saveEdit);
   $('edit-cancel').addEventListener('click', closeEditModal);
   $('edit-backdrop').addEventListener('click', (e) => {

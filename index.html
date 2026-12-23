@@ -130,6 +130,16 @@
           <span class="switch-slider"></span>
         </label>
       </div>
+      <label class="setting-row night-row">
+        <span class="night-text">
+          <span class="setting-label" id="nightprev-label">🌙 夜中の記録は前の日に入れる</span>
+          <span class="night-desc" id="nightprev-desc">0時から4時までの記録を、前の日のマスに入れて見られます。</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" id="nightprev-toggle" aria-labelledby="nightprev-label" aria-describedby="nightprev-desc">
+          <span class="switch-slider"></span>
+        </span>
+      </label>
       <div class="setting-block">
         <span class="setting-label" id="theme-label">🌙 ダークモード</span>
         <div class="theme-seg" id="theme-seg">
@@ -220,6 +230,8 @@
         <div class="finish-leaf">🌿</div>
         <div class="finish-msg" id="breathing-finish-msg">お疲れさまでした。
 少しは落ち着かれましたか？</div>
+        <div class="finish-kind" id="breathing-finish-kind">ここで終えても、もう一度続けても大丈夫です。</div>
+        <button class="btn-outline" id="breathing-finish-again">もう一度する</button>
         <button class="btn-primary" id="breathing-finish-record">気分を記録する 📝</button>
         <button class="btn-outline" id="breathing-finish-shelter">まだ心が苦しくてどうしようもない</button>
         <button class="btn-text" id="breathing-finish-close">とじる</button>
@@ -248,6 +260,7 @@
           <button class="mood-option" data-score="1"><div class="mood-circle score-1"></div><div class="mood-label" data-i18n-key="mood-1">限界</div></button>
         </div>
         <textarea class="memo-input" id="edit-memo" maxlength="500"></textarea>
+        <div class="edit-error" id="edit-error" role="alert"></div>
         <div class="modal-actions edit-actions">
           <button class="btn-outline" id="edit-cancel">やめる</button>
           <button class="btn-primary" id="edit-save">ほぞん</button>

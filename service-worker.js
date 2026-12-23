@@ -1,5 +1,5 @@
 ﻿// そよぎノート - Service Worker
-const CACHE_VERSION = 'v14';
+const CACHE_VERSION = 'v15';
 const CACHE_NAME = `soyogi-note-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [

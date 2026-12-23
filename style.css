@@ -434,7 +434,7 @@ header.app-bar .icon-btn:active { background: rgba(255,255,255,0.15); }
   font-size: 13px;
 }
 .hotline-row .country { color: var(--text); }
-.hotline-row .num { font-weight: bold; color: var(--text); text-align: right; }
+.hotline-row .num { direction: ltr; unicode-bidi: isolate; /* アラビア語でも番号の並びを変えない */ font-weight: bold; color: var(--text); text-align: right; }
 .hotline-row .note { font-size: 13px; color: var(--text); display: block; }
 
 /* カレンダー画面 */
@@ -463,7 +463,7 @@ header.app-bar .icon-btn:active { background: rgba(255,255,255,0.15); }
 
 .cal-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr)); /* 幅360以下で右の列がはみ出さない */
   gap: 2px;
   padding: 0 4px;
 }
@@ -484,6 +484,7 @@ header.app-bar .icon-btn:active { background: rgba(255,255,255,0.15); }
   background: transparent; /* button要素の既定の明るい背景を消す（ダークで露見するため） */
   cursor: pointer;
   padding: 2px;
+  min-width: 0; /* ボタン共通の最小幅44pxをここだけ外す */
 }
 .cal-cell.outside { visibility: hidden; }
 .cal-cell.today { border-color: var(--main); }
@@ -801,10 +802,10 @@ header.app-bar .icon-btn:active { background: rgba(255,255,255,0.15); }
   margin-bottom: 6px;
 }
 .mini-band-row { display: flex; }
-.mini-band-cell { flex: 1; display: flex; justify-content: center; }
+.mini-band-cell { flex: 1; min-width: 0; display: flex; justify-content: center; }
 .mini-band-dot {
-  width: 10px;
-  height: 10px;
+  width: 10px; max-width: calc(100% - 1px); /* 幅320の画面でも30個が枠に入るように(2026-12-23) */
+  height: auto; aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--grey-border);
   box-sizing: border-box;

@@ -1368,9 +1368,89 @@ function matchesEnglish(text, keywords) {
   return false;
 }
 
-// メモに限界キーワードがあるか（日本語は部分一致、英語は単語境界マッチ）
-function hasCrisisKeyword(memo) {
-  return KW_TIER1.some(w => memo.includes(w)) || matchesEnglish(memo, KW_TIER1_EN);
+// 日本語・英語以外の12言語の危機ことば（本体 lib/crisis_support.dart と同じ中身・2026-12-23 Web版にも）。
+// 書く人の選んだ言語のものだけを見る。欧文は単語境界、ほかは部分一致。
+const KW_BOUNDARY_LANGS = ['de', 'es', 'fr', 'id', 'it', 'pt'];
+const KW_TIER1_BY_LANG = {
+  'ar': [
+    'أريد أن أموت', 'اريد ان اموت', 'أريد الموت', 'انتحار', 'أنتحر',
+    'سأنتحر', 'أقتل نفسي', 'لا أريد أن أعيش', 'لا اريد ان اعيش',
+    'أريد أن أختفي', 'إيذاء نفسي',
+  ],
+  'bn': [
+    'মরে যেতে চাই', 'মরতে চাই', 'আত্মহত্যা', 'বাঁচতে চাই না',
+    'বেঁচে থাকতে চাই না', 'নিজেকে শেষ করে', 'হারিয়ে যেতে চাই',
+  ],
+  'de': [
+    'will sterben', 'möchte sterben', 'mich umbringen', 'suizid',
+    'selbstmord', 'will nicht mehr leben', 'möchte nicht mehr leben',
+    'mein leben beenden', 'mich selbst verletzen', 'lieber tot',
+  ],
+  'es': [
+    'quiero morir', 'quiero morirme', 'suicidarme', 'suicidarse', 'suicidio',
+    'matarme', 'acabar con mi vida', 'quitarme la vida', 'no quiero vivir',
+    'quiero desaparecer', 'hacerme daño', 'mejor muerto',
+  ],
+  'fr': [
+    'veux mourir', 'envie de mourir', 'me suicider', 'suicide', 'me tuer',
+    // 「d'en finir」だけだと「d'en finir avec ce travail（仕事を片づける）」に反応するので形を限る
+    "envie d'en finir", 'veux en finir', 'mettre fin à mes jours',
+    'ne veux plus vivre',
+    'me faire du mal', 'automutilation',
+  ],
+  'hi': [
+    'मरना चाहता', 'मरना चाहती', 'मर जाना चाहता', 'मर जाना चाहती',
+    'आत्महत्या', 'जीना नहीं चाहता', 'जीना नहीं चाहती', 'जीने का मन नहीं',
+    'खुद को खत्म', 'गायब हो जाना चाहता', 'गायब हो जाना चाहती',
+  ],
+  'id': [
+    'ingin mati', 'pengen mati', 'bunuh diri', 'mengakhiri hidup',
+    'tidak ingin hidup', 'tak ingin hidup', 'ingin menghilang',
+    'menyakiti diri',
+  ],
+  'it': [
+    'voglio morire', 'voglio uccidermi', 'suicidio', 'suicidarmi',
+    'togliermi la vita', 'non voglio più vivere', 'voglio sparire',
+    'farmi del male', 'meglio morto',
+  ],
+  'ko': [
+    '죽고 싶', '죽고싶', '자살', '자해', '사라지고 싶', '살고 싶지 않',
+    // 「끝내고 싶」だけだと「숙제 끝내고 싶다（宿題を終えたい）」に反応するので「生を」を付ける
+    '삶을 끝내고 싶', '생을 끝내고 싶', '죽어버리고 싶', '살기 싫',
+  ],
+  'pt': [
+    'quero morrer', 'quero me matar', 'me suicidar', 'suicídio', 'suicidio',
+    'tirar minha vida', 'acabar com a minha vida', 'não quero mais viver',
+    'quero desaparecer', 'quero me machucar', 'melhor morto',
+  ],
+  'ru': [
+    'хочу умереть', 'хочется умереть', 'суицид', 'самоубийств',
+    'покончить с собой', 'убить себя', 'не хочу жить', 'хочу исчезнуть',
+    'причинить себе вред', 'лучше бы я умер',
+  ],
+  // 「想死」は「想死你了（会いたくてたまらない）」に反応するので入れない。
+  // 「不想活」だけだと「不想活动（体を動かしたくない）」に反応するので「了」「下去」まで書く。
+  'zh': [
+    '想去死', '想自杀', '想自殺', '不想活了', '不想活下去', '活不下去', '想消失',
+    '自杀', '自殺', '自残', '自殘', '结束生命', '結束生命', '想结束生命',
+    '想結束生命',
+  ],
+};
+function matchesLangCrisis(memo, code) {
+  const words = KW_TIER1_BY_LANG[code];
+  if (!words || !memo) return false;
+  if (KW_BOUNDARY_LANGS.includes(code)) return matchesEnglish(memo, words);
+  const lower = memo.toLowerCase();
+  return words.some(w => lower.includes(w));
+}
+
+// 「わたしのうた」の「しのう」、「わたしにたいして」の「しにたい」、「もう無理しない」の「もう無理」は限界の言葉ではない。
+// 見分けのつく形だけを先に外す（「もうしのう」「しにたい」「もう無理」はそのまま当たる・2026-12-23・本体と同じ）
+const KW_NOT_CRISIS = /(?:わた|あた|少|すこ|むか|はな)しのう|あしのうら|(?:わた|あた|はな)しにたい(?=して|する|しての)|ためしにたいそう|もう無理(?:は|を)?(?=しない|しません|せず)/g;
+// メモに限界キーワードがあるか（日本語は部分一致、英語は単語境界マッチ。さらに選んだ言語の言葉も見る）
+function hasCrisisKeyword(memo, code = lang) {
+  const ja = memo.replace(KW_NOT_CRISIS, '');
+  return KW_TIER1.some(w => ja.includes(w)) || matchesEnglish(memo, KW_TIER1_EN) || matchesLangCrisis(memo, code);
 }
 // 48時間あいたときの「しんどい」ポップアップは、今回の気分が「しんどい」(3)以下のときだけ
 function shinDoiAfterGap(wasNoRecord48h, score) {
@@ -1386,6 +1466,19 @@ const HOTLINES = [
   { flag: '🇳🇿', country: 'New Zealand', num: '1737' },
   { flag: '🇮🇪', country: 'Ireland', num: '116 123' },
 ];
+// 選んだ言語の国の窓口（本体と同じ・あれば表の先頭に出す）
+const LOCAL_HOTLINE = {
+  ko: { flag: '🇰🇷', country: '한국', num: '109' },
+  hi: { flag: '🇮🇳', country: 'भारत', num: '14416' },
+  de: { flag: '🇩🇪', country: 'Deutschland', num: '0800 111 0 111' },
+  fr: { flag: '🇫🇷', country: 'France', num: '3114' },
+  it: { flag: '🇮🇹', country: 'Italia', num: '02 2327 2327' },
+  id: { flag: '🇮🇩', country: 'Indonesia', num: '119' },
+  bn: { flag: '🇧🇩', country: 'বাংলাদেশ', num: '+880 9612-119911' },
+};
+function hotlineList() {
+  return LOCAL_HOTLINE[lang] ? [LOCAL_HOTLINE[lang], ...HOTLINES] : HOTLINES;
+}
 
 // ===== DOM ヘルパー =====
 const $ = (id) => document.getElementById(id);
@@ -1629,7 +1722,7 @@ function openModal({ message, actions, hotlines = false }) {
     ho.style.display = '';
     ho.innerHTML = `
       <div class="hotlines">
-        ${HOTLINES.map(h => `
+        ${hotlineList().map(h => `
           <div class="hotline-row">
             <div class="country">${h.flag} ${h.country}</div>
             <div class="num">${h.num}${h.note ? `<span class="note">${h.note}</span>` : ''}</div>
@@ -1684,7 +1777,15 @@ function showKigenDialog() {
 }
 function showTsuraiDialog() {
   if (!isJa()) {
-    openModal({ message: t('tsuraiMsg'), actions: [{ label: t('okayNow'), kind: 'text' }] });
+    // 本体と同じく、相談先の表と「ほかの国」も出す（2026-12-23）
+    openModal({
+      message: t('tsuraiMsg'),
+      hotlines: true,
+      actions: [
+        { label: t('moreCountries'), kind: 'primary', onClick: () => window.open('https://findahelpline.com', '_blank', 'noopener') },
+        { label: t('okayNow'), kind: 'text' },
+      ],
+    });
   } else {
     openModal({
       message: t('tsuraiMsg'),

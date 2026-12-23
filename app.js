@@ -1342,14 +1342,17 @@ function moodLabel(score) {
 // ===== キーワード =====
 // 2026-10-30 ヒロさん決定: 1文字の「死」「殺」と「しぬ」は外し、形のある言い方だけにする
 // （「必死に仕事した」「殺到」「死角」「死ぬほどおいしい」で限界ポップアップを出さない・Play版と同じ並び）
-const KW_TIER1 = ['死にたい','死のう','死んでしまいたい','死んだほうが','死んだ方が','死ねたら','死なせて','殺して','殺したい','いなくなりたい','しんでしまいたい','消えたい','消えてしまいたい','もう無理','助けて','終わりにしたい','生きていたくない','しにたい','しのう','自殺','自傷'];
+const KW_TIER1 = ['死にたい','死のう','死んでしまいたい','死んだほうが','死んだ方が','死ねたら','死なせて','殺して','殺したい','いなくなりたい','しんでしまいたい','消えたい','消えてしまいたい','もう無理','助けて','終わりにしたい','生きていたくない','しにたい','しのう','自殺','自傷',
+  // 言い方の形ちがい(2026-12-23): 「死にたい」だけでなく「死にたくて」「消えちゃいたい」なども拾う
+  '死にたくて','死にたくなっ','死にたくなる','死にたかった','死んじゃいたい','死んじまいたい','しにたくて','しにたくなっ','しにたくなる','しんじゃいたい','消えちゃいたい','消えたくて','消えたくなっ','消えたくなる','消えてなくなりたい','消えて無くなりたい','いなくなってしまいたい','いなくなっちゃいたい','生きるのをやめたい','生きるのに疲れ','生きてる意味がない','生きている意味がない','リストカット','リスカし','リスカ痕','リスカ跡'];
 const KW_TIER2 = ['つらい','辛い','限界','さみしい','寂しい','孤独','ぼっち','毒親','親ガチャ失敗','孤立','絶望','希望がない','誰もわかってくれない'];
 const KW_TIER3 = ['しんどい','だるい','疲れた','つかれた','うんざり','イライラ','いらいら','むかつく','嫌だ','やだ','不安','心配','怖い','悲しい','かなしい','落ち込む','落ち込んだ','ストレス','きつい'];
 const KW_MILD = ['めんどう','めんどくさい','めんどい','ぼーっと','なんとなく','すっきりしない','モヤモヤ','もやもや','どんより','テンション低い','やる気ない','やる気でない',...KW_TIER3];
 
 // 英語キーワード（UI言語に関係なく本文へ常時マッチ）
 // ja「消えたい」「生きていたくない」相当の頻出表現を含む（2026-07-15 校閲追加）
-const KW_TIER1_EN = ['want to die','kill myself','suicide','end my life','end it all','self harm','hurt myself','no reason to live','better off dead','disappear forever','want to disappear','wish i was dead','wish i were dead','tired of living',"don't want to live"];
+const KW_TIER1_EN = ['want to die','kill myself','suicide','end my life','end it all','self harm','hurt myself','no reason to live','better off dead','disappear forever','want to disappear','wish i was dead','wish i were dead','tired of living',"don't want to live",
+  'wanna die','suicidal','self-harm','self-harming','self harming','wanna disappear','do not want to live','dont want to live'];
 const KW_TIER2_EN = ["can't take it anymore","can't go on",'give up','hopeless','worthless','hate myself','breaking down','falling apart'];
 const KW_TIER3_EN = ['exhausted','lonely',"can't sleep",'empty','numb','overwhelmed','anxious'];
 
@@ -1446,7 +1449,7 @@ function matchesLangCrisis(memo, code) {
 
 // 「わたしのうた」の「しのう」、「わたしにたいして」の「しにたい」、「もう無理しない」の「もう無理」は限界の言葉ではない。
 // 見分けのつく形だけを先に外す（「もうしのう」「しにたい」「もう無理」はそのまま当たる・2026-12-23・本体と同じ）
-const KW_NOT_CRISIS = /(?:わた|あた|少|すこ|むか|はな)しのう|あしのうら|(?:わた|あた|はな)しにたい(?=して|する|しての)|ためしにたいそう|もう無理(?:は|を)?(?=しない|しません|せず)/g;
+const KW_NOT_CRISIS = /アリスカ|(?:わた|あた|少|すこ|むか|はな)しのう|あしのうら|(?:わた|あた|はな)しにたい(?=して|する|しての)|ためしにたいそう|もう無理(?:は|を)?(?=しない|しません|せず)/g;
 // メモに限界キーワードがあるか（日本語は部分一致、英語は単語境界マッチ。さらに選んだ言語の言葉も見る）
 function hasCrisisKeyword(memo, code = lang) {
   const ja = memo.replace(KW_NOT_CRISIS, '');
